@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ todo.name }}{% endblock %}
+{% block content %}
+<p><a href="{% url 'lists' %}">&larr; All lists</a></p>
+<h1>{{ todo.name }}</h1>
+<p class="muted">{{ open_count }} open item{{ open_count|pluralize }}</p>
+
+<form method="post" action="{% url 'list_rename' todo.pk %}" class="row">
+  {% csrf_token %}
+  <input type="text" name="name" value="{{ todo.name }}" maxlength="100" required aria-label="List name">
+  <button type="submit" class="grey">Rename</button>
+</form>
+
+<form method="post" class="row">
+  {% csrf_token %}
+  <input type="text" name="text" placeholder="Add an item" maxlength="200" required aria-label="New item">
+  <button type="submit">Add</button>
+</form>
+
+{% if items %}
+<ul>
+  {% for item in items %}
+  <li class="{% if item.done %}done{% endif %}">
+    <span class="label">{{ item.text }}</span>
+    <form method="post" action="{% url 'item_toggle' item.pk %}">
+      {% csrf_token %}
+      <button type="submit" class="green">{% if item.done %}Mark not done{% else %}Mark done{% endif %}</button>
+    </form>
+    <a class="btn grey" href="{% url 'item_edit' item.pk %}">Edit</a>
+    <form method="post" action="{% url 'item_delete' item.pk %}">
+      {% csrf_token %}
+      <button type="submit" class="red">Delete</button>
+    </form>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="muted">No items yet. Add one above.</p>
+{% endif %}
+
+<p style="margin-top:20px"><a class="btn red" href="{% url 'list_delete' todo.pk %}">Delete this list</a></p>
+{% endblock %}

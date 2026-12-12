@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My lists</h1>
+<form method="post" class="row">
+  {% csrf_token %}
+  <input type="text" name="name" placeholder="New list name" maxlength="100" required>
+  <button type="submit">Create</button>
+</form>
+{% if todo_lists %}
+<ul>
+  {% for todo in todo_lists %}
+  <li>
+    <span class="label"><a href="{% url 'list_detail' todo.pk %}">{{ todo.name }}</a></span>
+    <span class="muted">{{ todo.open_count }} open</span>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="muted">You have no lists yet. Create one above.</p>
+{% endif %}
+{% endblock %}
