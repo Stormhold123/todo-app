@@ -10,11 +10,12 @@ A multi-user to-do list app. Users sign up, log in, create lists, and add, edit,
 - Responsive layout for phone and desktop
 
 ## Stack and hosting
-Python, Django, PostgreSQL (SQLite locally), WhiteNoise, Gunicorn. Hosted on: **[fill in, e.g. Render + hosted Postgres]**.
-Live URL: **[fill in]**
+Python, Django, PostgreSQL (SQLite locally), WhiteNoise, Gunicorn.
+Hosted on: Render (web app) with Neon (PostgreSQL database).
+Live URL: https://stormhold-todo-app.onrender.com
 
 ## Test account
-Username: `judge`  Password: `Judge-Pass-2026!`  (has two lists with done and open items)
+Username: `judge`  Password: `Apexreview@2026`  (has three lists with done and open items)
 
 ## Run locally
 ```
@@ -38,5 +39,4 @@ Set these environment variables on the host (see `.env.example`; never commit re
 Build command: `./build.sh`  Start command: `gunicorn config.wsgi`
 
 ## Known issues
-- Sign-in is by username and password; there is no password reset by email.
-- **[add anything else you find while testing]**
+- The app runs on a free Render instance, so the first page load after a period of inactivity can take about 50 seconds while the server wakes up.
